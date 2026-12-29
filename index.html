@@ -6,63 +6,1027 @@
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
-    <meta name="theme-color" content="#17191F">
+<meta name="theme-color" content="#145438">
 
-    <title>Hello World</title>
+<title>Solitaire</title>
 
-    <style>
+<style>
 
-        body {
+* { box-sizing: border-box; }
 
-            background: #17191F;
+body {
 
-            color: white;
+    margin: 0;
 
-            font-family: Arial, sans-serif;
+    background: #145438;
 
-            display: flex;
+    color: white;
 
-            justify-content: center;
+    font-family: Arial, sans-serif;
 
-            align-items: center;
+    min-height: 100vh;
 
-            min-height: 100vh;
+    overflow-x: hidden;
 
-            margin: 0;
+    touch-action: manipulation;
 
-            text-align: center;
+}
 
-        }
+header {
 
-        h1 {
+    display: flex;
 
-            font-size: 36px;
+    justify-content: space-between;
 
-        }
+    align-items: center;
 
-        p {
+    padding: 14px 12px;
 
-            color: #aaaaaa;
+}
 
-        }
+h1 {
 
-    </style>
+    margin: 0;
+
+    font-size: 23px;
+
+}
+
+button {
+
+    font: inherit;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+}
+
+.control {
+
+    background: #ffffff22;
+
+    color: white;
+
+    border: 1px solid #ffffff55;
+
+    border-radius: 8px;
+
+    padding: 9px 12px;
+
+}
+
+#stats {
+
+    text-align: center;
+
+    font-size: 13px;
+
+    margin-bottom: 12px;
+
+    color: #d8eee1;
+
+}
+
+.top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 0 8px;
+
+    gap: 5px;
+
+    margin-bottom: 25px;
+
+}
+
+.group {
+
+    display: flex;
+
+    gap: 5px;
+
+}
+
+.card, .pile {
+
+    width: calc((100vw - 60px) / 7);
+
+    max-width: 54px;
+
+    height: calc((100vw - 60px) / 7 * 1.42);
+
+    max-height: 77px;
+
+    border-radius: 6px;
+
+    position: relative;
+
+    flex-shrink: 0;
+
+}
+
+.pile {
+
+    border: 1px solid #ffffff55;
+
+    background: #ffffff0c;
+
+}
+
+.card {
+
+    background: #fff;
+
+    color: #111;
+
+    border: 1px solid #ddd;
+
+    box-shadow: 0 2px 3px #0003;
+
+    text-align: left;
+
+    padding: 3px;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+}
+
+.card.red { color: #d32232; }
+
+.card.back {
+
+    background: repeating-linear-gradient(
+
+        45deg, #2459a1, #2459a1 4px,
+
+        #17447f 4px, #17447f 8px
+
+    );
+
+    border: 2px solid white;
+
+}
+
+.card.selected {
+
+    outline: 3px solid #ffd94b;
+
+    transform: translateY(-5px);
+
+}
+
+.rank {
+
+    font-size: clamp(10px, 3vw, 15px);
+
+    font-weight: bold;
+
+    line-height: 1;
+
+}
+
+.suit {
+
+    font-size: clamp(10px, 3vw, 15px);
+
+}
+
+.center-suit {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: clamp(19px, 6vw, 30px);
+
+}
+
+#tableau {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 3px;
+
+    padding: 0 5px;
+
+    align-items: start;
+
+}
+
+.column {
+
+    min-width: 0;
+
+    min-height: 130px;
+
+    position: relative;
+
+    border-radius: 5px;
+
+}
+
+.column.selected {
+
+    background: #ffffff18;
+
+}
+
+.card-stack {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 75px;
+
+}
+
+.card-stack .card {
+
+    position: absolute;
+
+    left: 0;
+
+}
+
+.empty {
+
+    height: calc((100vw - 60px) / 7 * 1.42);
+
+    max-height: 77px;
+
+    border: 1px dashed #ffffff55;
+
+    border-radius: 6px;
+
+}
+
+.actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 22px 10px;
+
+}
+
+.actions button {
+
+    background: #0c3827;
+
+    color: white;
+
+    border: 1px solid #ffffff44;
+
+    border-radius: 9px;
+
+    padding: 11px 17px;
+
+}
+
+#message {
+
+    text-align: center;
+
+    padding: 8px;
+
+    color: #ffe89a;
+
+    font-weight: bold;
+
+    min-height: 30px;
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-    <main>
+<header>
 
-        <h1>Hello World!</h1>
+    <h1>♠ Solitaire</h1>
 
-        <p>My first iPhone web app.</p>
+    <button class="control" onclick="newGame()">New Game</button>
 
-    </main>
+</header>
+
+<div id="stats">Moves: 0</div>
+
+<div class="top">
+
+    <div class="group">
+
+        <div id="stock" class="pile" onclick="drawCard()"></div>
+
+        <div id="waste" class="pile" onclick="tapWaste()"></div>
+
+    </div>
+
+    <div class="group" id="foundations">
+
+        <div class="pile" id="f0"></div>
+
+        <div class="pile" id="f1"></div>
+
+        <div class="pile" id="f2"></div>
+
+        <div class="pile" id="f3"></div>
+
+    </div>
+
+</div>
+
+<div id="tableau"></div>
+
+<div id="message"></div>
+
+<div class="actions">
+
+    <button onclick="undo()">↶ Undo</button>
+
+    <button onclick="newGame()">New Game</button>
+
+</div>
+
+<script>
+
+const suits = ["♠", "♥", "♦", "♣"];
+
+const redSuits = ["♥", "♦"];
+
+let stock = [];
+
+let waste = [];
+
+let foundations = [[], [], [], []];
+
+let columns = [];
+
+let selected = null;
+
+let moves = 0;
+
+let history = [];
+
+function createDeck() {
+
+    let deck = [];
+
+    for (let suit of suits) {
+
+        for (let rank = 1; rank <= 13; rank++) {
+
+            deck.push({
+
+                suit,
+
+                rank,
+
+                faceUp: false
+
+            });
+
+        }
+
+    }
+
+    return deck;
+
+}
+
+function shuffle(deck) {
+
+    for (let i = deck.length - 1; i > 0; i--) {
+
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+
+    }
+
+    return deck;
+
+}
+
+function newGame() {
+
+    let deck = shuffle(createDeck());
+
+    stock = [];
+
+    waste = [];
+
+    foundations = [[], [], [], []];
+
+    columns = Array.from({length: 7}, () => []);
+
+    selected = null;
+
+    moves = 0;
+
+    history = [];
+
+    for (let col = 0; col < 7; col++) {
+
+        for (let row = 0; row <= col; row++) {
+
+            let card = deck.pop();
+
+            card.faceUp = row === col;
+
+            columns[col].push(card);
+
+        }
+
+    }
+
+    stock = deck;
+
+    document.getElementById("message").textContent = "";
+
+    render();
+
+}
+
+function saveHistory() {
+
+    history.push(JSON.stringify({
+
+        stock, waste, foundations, columns, moves
+
+    }));
+
+    if (history.length > 100) history.shift();
+
+}
+
+function undo() {
+
+    if (!history.length) return;
+
+    let old = JSON.parse(history.pop());
+
+    stock = old.stock;
+
+    waste = old.waste;
+
+    foundations = old.foundations;
+
+    columns = old.columns;
+
+    moves = old.moves;
+
+    selected = null;
+
+    document.getElementById("message").textContent = "";
+
+    render();
+
+}
+
+function cardLabel(card) {
+
+    const names = {
+
+        1: "A", 11: "J", 12: "Q", 13: "K"
+
+    };
+
+    return names[card.rank] || card.rank;
+
+}
+
+function cardElement(card, click, isSelected = false) {
+
+    let el = document.createElement("div");
+
+    el.className = "card";
+
+    if (redSuits.includes(card.suit)) {
+
+        el.classList.add("red");
+
+    }
+
+    if (!card.faceUp) {
+
+        el.classList.add("back");
+
+        el.onclick = click;
+
+        return el;
+
+    }
+
+    if (isSelected) el.classList.add("selected");
+
+    let rank = cardLabel(card);
+
+    el.innerHTML = `
+
+        <div class="rank">${rank}</div>
+
+        <div class="suit">${card.suit}</div>
+
+        <div class="center-suit">${card.suit}</div>
+
+    `;
+
+    el.onclick = click;
+
+    return el;
+
+}
+
+function render() {
+
+    document.getElementById("stats").textContent =
+
+        "Moves: " + moves;
+
+    let stockEl = document.getElementById("stock");
+
+    stockEl.innerHTML = "";
+
+    if (stock.length) {
+
+        let back = document.createElement("div");
+
+        back.className = "card back";
+
+        stockEl.appendChild(back);
+
+    } else {
+
+        stockEl.textContent = waste.length ? "↶" : "✓";
+
+        stockEl.style.display = "grid";
+
+        stockEl.style.placeItems = "center";
+
+    }
+
+    let wasteEl = document.getElementById("waste");
+
+    wasteEl.innerHTML = "";
+
+    if (waste.length) {
+
+        wasteEl.appendChild(cardElement(
+
+            waste[waste.length - 1],
+
+            () => selectWaste()
+
+        ));
+
+    }
+
+    foundations.forEach((pile, i) => {
+
+        let el = document.getElementById("f" + i);
+
+        el.innerHTML = "";
+
+        if (pile.length) {
+
+            el.appendChild(cardElement(
+
+                pile[pile.length - 1],
+
+                () => selectFoundation(i),
+
+                selected?.type === "foundation" &&
+
+                selected.index === i
+
+            ));
+
+        } else {
+
+            el.textContent = suits[i];
+
+            el.style.display = "grid";
+
+            el.style.placeItems = "center";
+
+            el.style.color = "#ffffff77";
+
+        }
+
+    });
+
+    let board = document.getElementById("tableau");
+
+    board.innerHTML = "";
+
+    columns.forEach((column, colIndex) => {
+
+        let col = document.createElement("div");
+
+        col.className = "column";
+
+        if (selected?.type === "column" &&
+
+            selected.index === colIndex) {
+
+            col.classList.add("selected");
+
+        }
+
+        let stack = document.createElement("div");
+
+        stack.className = "card-stack";
+
+        if (!column.length) {
+
+            let empty = document.createElement("div");
+
+            empty.className = "empty";
+
+            empty.onclick = () => selectColumn(colIndex);
+
+            stack.appendChild(empty);
+
+        }
+
+        column.forEach((card, cardIndex) => {
+
+            let isSelected =
+
+                selected?.type === "column" &&
+
+                selected.index === colIndex &&
+
+                cardIndex >= selected.cardIndex;
+
+            let el = cardElement(card,
+
+                () => selectColumn(colIndex, cardIndex),
+
+                isSelected
+
+            );
+
+            el.style.top = (cardIndex * 20) + "px";
+
+            stack.appendChild(el);
+
+        });
+
+        let last = column.length;
+
+        stack.style.height =
+
+            Math.max(77, 77 + (last - 1) * 20) + "px";
+
+        col.appendChild(stack);
+
+        board.appendChild(col);
+
+    });
+
+}
+
+function topWaste() {
+
+    return waste[waste.length - 1];
+
+}
+
+function selectWaste() {
+
+    if (!waste.length) return;
+
+    if (selected?.type === "waste") {
+
+        selected = null;
+
+    } else {
+
+        selected = {type: "waste"};
+
+    }
+
+    render();
+
+}
+
+function tapWaste() {
+
+    selectWaste();
+
+}
+
+function selectFoundation(index) {
+
+    if (!selected) return;
+
+    if (moveToFoundation(index)) return;
+
+    selected = null;
+
+    render();
+
+}
+
+function selectColumn(colIndex, cardIndex = null) {
+
+    let column = columns[colIndex];
+
+    if (selected) {
+
+        if (moveToColumn(colIndex)) return;
+
+    }
+
+    if (cardIndex === null) {
+
+        if (column.length) {
+
+            selected = null;
+
+        } else {
+
+            selected = {type: "empty", index: colIndex};
+
+        }
+
+        render();
+
+        return;
+
+    }
+
+    if (!column[cardIndex].faceUp) {
+
+        selected = null;
+
+        render();
+
+        return;
+
+    }
+
+    if (selected?.type === "column" &&
+
+        selected.index === colIndex &&
+
+        selected.cardIndex === cardIndex) {
+
+        selected = null;
+
+    } else {
+
+        selected = {
+
+            type: "column",
+
+            index: colIndex,
+
+            cardIndex
+
+        };
+
+    }
+
+    render();
+
+}
+
+function getSelectedCards() {
+
+    if (!selected) return [];
+
+    if (selected.type === "waste") {
+
+        return waste.length ? [topWaste()] : [];
+
+    }
+
+    if (selected.type === "column") {
+
+        return columns[selected.index].slice(selected.cardIndex);
+
+    }
+
+    return [];
+
+}
+
+function takeSelected() {
+
+    if (selected.type === "waste") {
+
+        return [waste.pop()];
+
+    }
+
+    if (selected.type === "column") {
+
+        let pile = columns[selected.index];
+
+        let cards = pile.splice(selected.cardIndex);
+
+        if (pile.length) {
+
+            pile[pile.length - 1].faceUp = true;
+
+        }
+
+        return cards;
+
+    }
+
+    return [];
+
+}
+
+function moveToColumn(destination) {
+
+    if (!selected) return false;
+
+    let cards = getSelectedCards();
+
+    if (!cards.length) return false;
+
+    let moving = cards[0];
+
+    let target = columns[destination];
+
+    let top = target[target.length - 1];
+
+    if (selected.type === "column" &&
+
+        selected.index === destination) {
+
+        selected = null;
+
+        render();
+
+        return true;
+
+    }
+
+    if (!top) {
+
+        if (moving.rank !== 13) return false;
+
+    } else {
+
+        let oppositeColor =
+
+            redSuits.includes(moving.suit) !==
+
+            redSuits.includes(top.suit);
+
+        if (!oppositeColor || moving.rank !== top.rank - 1) {
+
+            return false;
+
+        }
+
+    }
+
+    saveHistory();
+
+    let moved = takeSelected();
+
+    target.push(...moved);
+
+    moves++;
+
+    selected = null;
+
+    render();
+
+    checkWin();
+
+    return true;
+
+}
+
+function moveToFoundation(index) {
+
+    if (!selected) return false;
+
+    let cards = getSelectedCards();
+
+    if (cards.length !== 1) return false;
+
+    let card = cards[0];
+
+    let pile = foundations[index];
+
+    if (!pile.length) {
+
+        if (card.rank !== 1) return false;
+
+    } else {
+
+        let top = pile[pile.length - 1];
+
+        if (top.suit !== card.suit ||
+
+            card.rank !== top.rank + 1) {
+
+            return false;
+
+        }
+
+    }
+
+    saveHistory();
+
+    takeSelected();
+
+    pile.push(card);
+
+    moves++;
+
+    selected = null;
+
+    render();
+
+    checkWin();
+
+    return true;
+
+}
+
+function drawCard() {
+
+    selected = null;
+
+    if (!stock.length) {
+
+        if (!waste.length) return;
+
+        saveHistory();
+
+        stock = waste.reverse();
+
+        waste = [];
+
+        stock.forEach(card => card.faceUp = false);
+
+        moves++;
+
+        render();
+
+        return;
+
+    }
+
+    saveHistory();
+
+    let card = stock.pop();
+
+    card.faceUp = true;
+
+    waste.push(card);
+
+    moves++;
+
+    render();
+
+}
+
+function checkWin() {
+
+    if (foundations.every(pile => pile.length === 13)) {
+
+        document.getElementById("message").textContent =
+
+            "Congratulations! You won!";
+
+    }
+
+}
+
+newGame();
+
+</script>
 
 </body>
 
