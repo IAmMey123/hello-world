@@ -225,6 +225,7 @@ button {
     padding: 0 5px;
 
     align-items: start;
+    min-height: 330px;
 
 }
 
@@ -592,13 +593,14 @@ function render() {
 
     if (waste.length) {
 
-        wasteEl.appendChild(cardElement(
-
-            waste[waste.length - 1],
-
-            () => selectWaste()
-
-        ));
+wasteEl.appendChild(cardElement(
+    waste[waste.length - 1],
+    (event) => {
+        event.stopPropagation();
+        selectWaste();
+    },
+    selected?.type === "waste"
+));
 
     }
 
