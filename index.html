@@ -338,7 +338,7 @@ button {
 
         <div id="stock" class="pile" onclick="drawCard()"></div>
 
-        <div id="waste" class="pile" onclick="tapWaste()"></div>
+<div id="waste" class="pile"></div>
 
     </div>
 
@@ -605,7 +605,7 @@ function render() {
     foundations.forEach((pile, i) => {
 
         let el = document.getElementById("f" + i);
-
+        el.onclick = () => selectFoundation(i);
         el.innerHTML = "";
 
         if (pile.length) {
@@ -614,7 +614,10 @@ function render() {
 
                 pile[pile.length - 1],
 
-                () => selectFoundation(i),
+(event) => {
+    event.stopPropagation();
+    selectFoundation(i);
+},
 
                 selected?.type === "foundation" &&
 
